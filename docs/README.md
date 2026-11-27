@@ -46,3 +46,4 @@ Background research for opening an independent specialty coffee shop in Miami, F
 - [expert-roster.md](expert-roster.md) lists the 25 roster experts, the 2 additional agents (orchestrator and meta), and the 38 skills they share.
 - The agents are built as Claude Code subagents in `.claude/agents/`, and the skills in `.claude/skills/`. [`CLAUDE.md`](../CLAUDE.md) explains how to use them.
 - Agents save their work products in [`work/`](work/README.md).
+- [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) has example prompts for one expert, a coordinated team, or the whole team.
