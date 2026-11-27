@@ -38,6 +38,11 @@ for d in sorted(os.listdir(sd)):
     skills[d] = fm
 
 agents, used = {}, {s: set() for s in skills}
+names_seen = {}
+bp = os.path.join(root, "docs", "agent-brains.md")
+brains = open(bp, encoding="utf-8").read() if os.path.isfile(bp) else ""
+if not brains: warns.append("docs/agent-brains.md not found")
+if not os.path.isfile(os.path.join(root, "knowledge", "shared", "README.md")): errors.append("missing knowledge/shared/README.md")
 for f in sorted(os.listdir(ad)):
     if not f.endswith(".md"): continue
     p = os.path.join(ad, f); fm, body = frontmatter(p)
@@ -57,6 +62,17 @@ for f in sorted(os.listdir(ad)):
             if skills[s].get("disable-model-invocation") == "true":
                 errors.append(f"agents/{f}: skill '{s}' has disable-model-invocation and cannot be preloaded")
     if not body.strip(): errors.append(f"agents/{f}: empty system prompt")
+    if fm.get("model") not in ("opus","sonnet","haiku","fable","inherit") and not str(fm.get("model","")).startswith("claude-"):
+        errors.append(f"agents/{f}: missing or invalid model '{fm.get('model')}'")
+    pm = re.search(r"\*\*Name:\*\* ([A-Z][\w'-]+)", body)
+    if not pm: errors.append(f"agents/{f}: missing ## Persona with **Name:**")
+    else:
+        if pm.group(1) in names_seen: errors.append(f"agents/{f}: persona name '{pm.group(1)}' already used by {names_seen[pm.group(1)]}")
+        names_seen[pm.group(1)] = n
+    if not os.path.isfile(os.path.join(root, "knowledge", n, "README.md")):
+        errors.append(f"agents/{f}: missing knowledge/{n}/README.md")
+    if f"knowledge/{n}/" not in body: errors.append(f"agents/{f}: system prompt does not tell it to read knowledge/{n}/")
+    if brains and f"`{n}`" not in brains: errors.append(f"agents/{f}: not listed in docs/agent-brains.md")
     agents[n] = fm
 
 # metadata.used_by consistency
@@ -76,6 +92,11 @@ if os.path.isfile(rt):
         if ref.endswith(("-lead","-analyst","-advisor","-specialist","-manager","-director","-researcher","-strategist","-designer","-reviewer","-attorney","-modeler","-architect")) and ref not in agents:
             errors.append(f"expert-team-routing: references unknown agent '{ref}'")
 
+kroot = os.path.join(root, "knowledge")
+if os.path.isdir(kroot):
+    for d in os.listdir(kroot):
+        if os.path.isdir(os.path.join(kroot, d)) and d not in agents and d != "shared":
+            warns.append(f"knowledge/{d}: no agent with that name")
 n = len(agents)
 if not 10 <= n <= 50: errors.append(f"team size {n} outside 10-50")
 for w in warns: print("WARN ", w)

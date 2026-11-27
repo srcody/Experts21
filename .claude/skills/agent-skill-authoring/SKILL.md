@@ -60,6 +60,22 @@ Optional fields:
 
 Keep `SKILL.md` under 500 lines, and move detail into supporting files in the same folder. Use `$ARGUMENTS` for user input.
 
+## Team conventions every agent must follow
+- **Model:** choose the brain by the type of work:
+  - `opus` for deep strategy, legal and finance judgment
+  - `sonnet` for most specialist work
+  - `haiku` for fast, simple lookups and high-volume drafting
+
+  Record the choice, with the reason, in `docs/agent-brains.md`.
+- **Persona:** a `## Persona` section right after the opening paragraph. It needs:
+  - a distinct first name, not used by another agent
+  - a voice
+  - a working style
+  - the line saying the persona never overrides the response contract or guardrails
+
+  Add the persona to `docs/agent-brains.md`.
+- **Knowledge folder:** create `knowledge/<agent-name>/README.md` listing the documents that belong there. Include the standard `## Before you answer: read your knowledge folder` section, which globs `knowledge/<agent-name>/` and `knowledge/shared/` and reads them first. Copy it from any existing agent.
+
 ## Procedure for a new or changed agent
 1. Check `docs/expert-roster.md` and `.claude/skills/expert-team-routing/SKILL.md` for overlap. Extend an existing agent or skill instead of duplicating it.
 2. Draft the file using the templates above. Include the shared response contract (see any existing agent's "Response contract" section).
@@ -69,6 +85,8 @@ Keep `SKILL.md` under 500 lines, and move detail into supporting files in the sa
    - The `metadata.used_by` field in each affected `SKILL.md`
    - The routing table in `expert-team-routing`
    - `CLAUDE.md`, if the team structure changed
+   - `docs/agent-brains.md` (the model, name, voice, style and knowledge folder)
+   - `knowledge/<agent-name>/README.md`
 5. Validate by running `bash .claude/scripts/validate-team.sh`, which checks frontmatter, names and skill references.
 6. Keep the total between 10 and 50 agents. Retire agents that no longer pull their weight, rather than letting the team grow without limit.
 

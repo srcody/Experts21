@@ -24,6 +24,9 @@ All research is in `docs/`. Start with `docs/README.md`, which holds the index a
 | `docs/09-risks.md` | Ten ranked risks, mitigations, early-warning KPIs |
 | `docs/expert-roster.md` | All agents and skills, and who uses what |
 
+## Engagement documents
+The real documents of this engagement live in `knowledge/<agent-name>/` (yours) and `knowledge/shared/` (everyone's). Examples are the lease, quotes and survey results. Read them **before** `docs/`, and prefer them when they are more specific or more recent.
+
 ## Procedure
 1. Read `docs/README.md`, then only the files your task needs. Use Grep for specific figures.
 2. Quote figures with their file reference, for example `docs/05-operating-costs.md`, and keep the original label ([Sourced], [Estimate], [Verify]).

@@ -7,6 +7,8 @@ This repository is a **team of expert AI agents** built as Claude Code project s
 | `docs/` | The research base: market, customers, competitors, startup and operating costs, permits, staffing, marketing, risks. Start with `docs/README.md`. |
 | `docs/expert-roster.md` | The roster of every agent and skill, and who uses what (Part 4 maps them to files). |
 | `docs/work/` | Where agents save working documents: decision memos, plans, models, SOPs. |
+| `knowledge/` | One folder per agent, plus `shared/`, for the real engagement documents (the lease, quotes, survey results). Every agent reads its folder and `shared/` before answering. |
+| `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and the reason for it, plus its persona: name, voice and working style. |
 | `.claude/agents/` | 27 subagents: 25 domain experts, the orchestrator and the meta agent. |
 | `.claude/skills/` | 38 shared skills. Each agent preloads the skills listed in its `skills:` frontmatter. |
 | `.claude/scripts/validate-team.sh` | Checks that agents, skills and their wiring are valid. |
@@ -36,6 +38,21 @@ Name the expert, for example "Ask the **financial-modeler** to rerun break-even 
 
 ### 4. Grow or fix the team
 Ask the **team-architect** meta agent, for example "Use team-architect to add a sustainability and packaging expert," or "Improve the coffee-program-director; its answers ignore matcha." It edits `.claude/agents/` and `.claude/skills/`, keeps the roster and routing table in sync, and runs the validator.
+
+## Give the team your documents
+Put engagement documents in the knowledge folders, and the agents will read them before answering:
+- `knowledge/shared/` for anything several experts need: the lease or LOI, the site package, your budget and brief.
+- `knowledge/<agent-name>/` for documents only one expert needs: insurance quotes for `risk-insurance-advisor`, contractor bids for `architect-buildout-manager`.
+
+Each folder's README lists what belongs there. Never commit secrets or personal IDs.
+
+## Brains and personas
+- Each agent has a model chosen for its work:
+  - **opus:** strategy, legal and finance judgment (11 agents)
+  - **sonnet:** specialist work (14 agents)
+  - **haiku:** fast lookups and drafting (2 agents)
+- Each agent also has a persona, for example Elena (the orchestrator), Nadia (the financial modeler), Evelyn (the lease attorney) and Max (the red team). Agents introduce themselves by name.
+- The full table, with reasons, is in `docs/agent-brains.md`. Personas change tone only, never the rules.
 
 ## The team
 
@@ -83,4 +100,5 @@ The full routing table, with lead and supporting experts for each question type,
   ```
 - When an agent's skills change, update `metadata.used_by` in the affected skills, `docs/expert-roster.md` and the routing table. The team-architect does this automatically.
 - Keep the team between 10 and 50 agents.
+- Every agent needs a valid `model:`, a `## Persona` with a unique first name, a `knowledge/<name>/README.md` and a row in `docs/agent-brains.md`. The validator checks all four.
 - Agents with `memory: project` (`advisory-orchestrator`, `engagement-lead`, `team-architect`) store notes in `.claude/agent-memory/<name>/`. Commit these notes when they hold decisions worth sharing.
