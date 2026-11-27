@@ -41,3 +41,8 @@ Background research for opening an independent specialty coffee shop in Miami, F
 - Concept: a roaster-café, or a multi-roaster café that buys roasted beans.
 - Positioning against Panther, Per'La, Vice City Bean, Café La Trova-style Cuban cafés, and the chains.
 - A financing plan sized to the startup budget plus summer reserves.
+
+## Expert team
+- [expert-roster.md](expert-roster.md) lists the 25 roster experts, the 2 additional agents (orchestrator and meta), and the 38 skills they share.
+- The agents are built as Claude Code subagents in `.claude/agents/`, and the skills in `.claude/skills/`. [`CLAUDE.md`](../CLAUDE.md) explains how to use them.
+- Agents save their work products in [`work/`](work/README.md).

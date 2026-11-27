@@ -2,8 +2,8 @@
 
 This file lists the expert agents a consultant would need for the Miami specialty coffee shop project, and the skills those agents need. It draws on the research in this folder ([README](README.md), docs 01–09). Each role below becomes one agent, and each skill becomes one shared capability (a prompt, tool or knowledge pack) that several agents can load.
 
-- **Agent IDs:** `A01`–`A25`
-- **Skill IDs:** `S01`–`S35`
+- **Agent IDs:** `A01`–`A25`, plus `A26`–`A27` added in Part 4
+- **Skill IDs:** `S01`–`S35`, plus `S36`–`S38` added in Part 4
 - **"Docs" column:** the research files each agent should load as starting context.
 
 ---
@@ -128,3 +128,94 @@ This file lists the expert agents a consultant would need for the Miami specialt
   - Every legal or regulatory claim goes to **A07** or **A08** for review.
   - Every final recommendation goes through **A25** before **A01** issues it.
 - **Shared guardrail:** these agents give planning advice. A licensed Florida attorney, CPA, insurance agent and architect must confirm legal, tax, insurance and engineering decisions before you act on them.
+
+---
+
+## Part 4: Implementation map (Claude Code files)
+
+Each agent is a project subagent in `.claude/agents/<name>.md`. Each skill is a project skill in `.claude/skills/<name>/SKILL.md`. An agent's `skills:` frontmatter preloads its skills. This file was generated from the roster, and the `team-architect` agent keeps it in sync.
+
+### Agents
+
+| ID | Agent | File | Preloaded skills |
+|---|---|---|---|
+| A01 | Engagement Lead | `.claude/agents/engagement-lead.md` | `project-docs-retrieval`, `web-research-citations`, `critical-path-scheduling`, `financial-modeling-scenarios`, `red-team-stress-testing`, `executive-decision-memos`, `expert-team-routing` |
+| A02 | Market Research Analyst | `.claude/agents/market-research-analyst.md` | `project-docs-retrieval`, `web-research-citations`, `market-sizing-demographics`, `survey-foot-traffic-studies`, `seasonality-events-planning`, `executive-decision-memos` |
+| A03 | Customer Insights Researcher | `.claude/agents/customer-insights-researcher.md` | `project-docs-retrieval`, `web-research-citations`, `market-sizing-demographics`, `survey-foot-traffic-studies`, `bilingual-brand-copywriting` |
+| A04 | Competitive Intelligence Analyst | `.claude/agents/competitive-intelligence-analyst.md` | `project-docs-retrieval`, `web-research-citations`, `competitor-benchmarking`, `survey-foot-traffic-studies` |
+| A05 | Brand Strategist | `.claude/agents/brand-strategist.md` | `project-docs-retrieval`, `web-research-citations`, `competitor-benchmarking`, `menu-engineering-costing`, `bilingual-brand-copywriting`, `space-planning-customer-flow` |
+| A06 | Site Selection & Commercial Real Estate Advisor | `.claude/agents/site-selection-advisor.md` | `project-docs-retrieval`, `web-research-citations`, `market-sizing-demographics`, `survey-foot-traffic-studies`, `commercial-real-estate-analysis`, `lease-review-negotiation` |
+| A07 | Business & Lease Attorney | `.claude/agents/business-lease-attorney.md` | `project-docs-retrieval`, `contract-drafting-review`, `florida-regulatory-lookup`, `capital-raising-loan-packaging`, `lease-review-negotiation`, `risk-assessment-insurance` |
+| A08 | Permitting & Regulatory Specialist | `.claude/agents/permitting-specialist.md` | `project-docs-retrieval`, `web-research-citations`, `florida-regulatory-lookup`, `critical-path-scheduling`, `food-safety-haccp` |
+| A09 | Architect & Buildout Manager | `.claude/agents/architect-buildout-manager.md` | `project-docs-retrieval`, `critical-path-scheduling`, `buildout-cost-estimation`, `hurricane-continuity-planning`, `space-planning-customer-flow` |
+| A10 | Equipment & Cafe Design Specialist | `.claude/agents/equipment-cafe-design-specialist.md` | `project-docs-retrieval`, `buildout-cost-estimation`, `equipment-vendor-sourcing`, `space-planning-customer-flow`, `supply-chain-inventory` |
+| A11 | Coffee Program Director | `.claude/agents/coffee-program-director.md` | `project-docs-retrieval`, `web-research-citations`, `competitor-benchmarking`, `contract-drafting-review`, `equipment-vendor-sourcing`, `coffee-commodity-monitoring`, `menu-engineering-costing`, `sop-training-design`, `b2b-sales-partnerships`, `supply-chain-inventory` |
+| A12 | Food & Pastry Program Lead | `.claude/agents/food-pastry-lead.md` | `project-docs-retrieval`, `equipment-vendor-sourcing`, `menu-engineering-costing`, `food-safety-haccp`, `supply-chain-inventory` |
+| A13 | Financial Modeler (FP&A) | `.claude/agents/financial-modeler.md` | `project-docs-retrieval`, `commercial-real-estate-analysis`, `buildout-cost-estimation`, `coffee-commodity-monitoring`, `menu-engineering-costing`, `financial-modeling-scenarios`, `tax-payroll-compliance`, `staffing-scheduling-models`, `kpi-dashboards-analytics`, `risk-assessment-insurance`, `seasonality-events-planning`, `red-team-stress-testing` |
+| A14 | Capital & Financing Advisor | `.claude/agents/capital-financing-advisor.md` | `project-docs-retrieval`, `web-research-citations`, `financial-modeling-scenarios`, `capital-raising-loan-packaging` |
+| A15 | Tax & Accounting Advisor | `.claude/agents/tax-accounting-advisor.md` | `project-docs-retrieval`, `florida-regulatory-lookup`, `financial-modeling-scenarios`, `tax-payroll-compliance` |
+| A16 | Operations Manager | `.claude/agents/operations-manager.md` | `project-docs-retrieval`, `critical-path-scheduling`, `labor-wage-compliance`, `staffing-scheduling-models`, `sop-training-design`, `food-safety-haccp`, `kpi-dashboards-analytics`, `hurricane-continuity-planning`, `seasonality-events-planning`, `supply-chain-inventory` |
+| A17 | HR & Labor Compliance Advisor | `.claude/agents/hr-labor-compliance-advisor.md` | `project-docs-retrieval`, `contract-drafting-review`, `florida-regulatory-lookup`, `tax-payroll-compliance`, `labor-wage-compliance`, `staffing-scheduling-models`, `sop-training-design` |
+| A18 | Food Safety & QA Specialist | `.claude/agents/food-safety-qa-specialist.md` | `project-docs-retrieval`, `florida-regulatory-lookup`, `sop-training-design`, `food-safety-haccp` |
+| A19 | Marketing & Launch Strategist | `.claude/agents/marketing-launch-strategist.md` | `project-docs-retrieval`, `web-research-citations`, `competitor-benchmarking`, `bilingual-brand-copywriting`, `social-creator-marketing`, `pr-media-relations`, `local-seo-reviews`, `loyalty-crm-messaging`, `kpi-dashboards-analytics`, `seasonality-events-planning` |
+| A20 | Social Media & Content Lead | `.claude/agents/social-media-content-lead.md` | `project-docs-retrieval`, `bilingual-brand-copywriting`, `social-creator-marketing`, `local-seo-reviews` |
+| A21 | Community & B2B Partnerships Manager | `.claude/agents/community-b2b-partnerships-manager.md` | `project-docs-retrieval`, `contract-drafting-review`, `social-creator-marketing`, `pr-media-relations`, `b2b-sales-partnerships`, `seasonality-events-planning` |
+| A22 | Technology & POS Systems Specialist | `.claude/agents/technology-pos-specialist.md` | `project-docs-retrieval`, `equipment-vendor-sourcing`, `local-seo-reviews`, `loyalty-crm-messaging`, `kpi-dashboards-analytics`, `hurricane-continuity-planning` |
+| A23 | Risk, Insurance & Continuity Advisor | `.claude/agents/risk-insurance-advisor.md` | `project-docs-retrieval`, `web-research-citations`, `lease-review-negotiation`, `coffee-commodity-monitoring`, `risk-assessment-insurance`, `hurricane-continuity-planning`, `red-team-stress-testing` |
+| A24 | Guest Experience Designer | `.claude/agents/guest-experience-designer.md` | `project-docs-retrieval`, `sop-training-design`, `bilingual-brand-copywriting`, `local-seo-reviews`, `loyalty-crm-messaging`, `space-planning-customer-flow` |
+| A25 | Red Team / Devil's Advocate | `.claude/agents/red-team-reviewer.md` | `project-docs-retrieval`, `web-research-citations`, `financial-modeling-scenarios`, `risk-assessment-insurance`, `red-team-stress-testing`, `executive-decision-memos` |
+| A26 | Advisory Orchestrator | `.claude/agents/advisory-orchestrator.md` | `project-docs-retrieval`, `expert-team-routing`, `executive-decision-memos`, `red-team-stress-testing` |
+| A27 | Team Architect (Meta Agent) | `.claude/agents/team-architect.md` | `project-docs-retrieval`, `agent-skill-authoring`, `expert-team-routing` |
+
+**Added beyond the original roster:**
+- **A26 `advisory-orchestrator`:** the front door. It takes any question, picks the experts, runs them, has them cross-check each other and returns one combined answer.
+- **A27 `team-architect`:** the meta agent. It creates and improves agents and skills.
+
+### Skills
+
+| ID | Skill folder | Used by (agents) |
+|---|---|---|
+| S01 | `.claude/skills/web-research-citations/` | engagement-lead, market-research-analyst, customer-insights-researcher, competitive-intelligence-analyst, brand-strategist, site-selection-advisor, permitting-specialist, coffee-program-director, capital-financing-advisor, marketing-launch-strategist, risk-insurance-advisor, red-team-reviewer |
+| S02 | `.claude/skills/project-docs-retrieval/` | engagement-lead, market-research-analyst, customer-insights-researcher, competitive-intelligence-analyst, brand-strategist, site-selection-advisor, business-lease-attorney, permitting-specialist, architect-buildout-manager, equipment-cafe-design-specialist, coffee-program-director, food-pastry-lead, financial-modeler, capital-financing-advisor, tax-accounting-advisor, operations-manager, hr-labor-compliance-advisor, food-safety-qa-specialist, marketing-launch-strategist, social-media-content-lead, community-b2b-partnerships-manager, technology-pos-specialist, risk-insurance-advisor, guest-experience-designer, red-team-reviewer, advisory-orchestrator, team-architect |
+| S03 | `.claude/skills/market-sizing-demographics/` | market-research-analyst, customer-insights-researcher, site-selection-advisor |
+| S04 | `.claude/skills/competitor-benchmarking/` | competitive-intelligence-analyst, brand-strategist, coffee-program-director, marketing-launch-strategist |
+| S05 | `.claude/skills/survey-foot-traffic-studies/` | market-research-analyst, customer-insights-researcher, competitive-intelligence-analyst, site-selection-advisor |
+| S06 | `.claude/skills/commercial-real-estate-analysis/` | site-selection-advisor, financial-modeler |
+| S07 | `.claude/skills/lease-review-negotiation/` | site-selection-advisor, business-lease-attorney, risk-insurance-advisor |
+| S08 | `.claude/skills/contract-drafting-review/` | business-lease-attorney, coffee-program-director, hr-labor-compliance-advisor, community-b2b-partnerships-manager |
+| S09 | `.claude/skills/florida-regulatory-lookup/` | business-lease-attorney, permitting-specialist, tax-accounting-advisor, hr-labor-compliance-advisor, food-safety-qa-specialist |
+| S10 | `.claude/skills/critical-path-scheduling/` | engagement-lead, permitting-specialist, architect-buildout-manager, operations-manager |
+| S11 | `.claude/skills/buildout-cost-estimation/` | architect-buildout-manager, equipment-cafe-design-specialist, financial-modeler |
+| S12 | `.claude/skills/equipment-vendor-sourcing/` | equipment-cafe-design-specialist, coffee-program-director, food-pastry-lead, technology-pos-specialist |
+| S13 | `.claude/skills/coffee-commodity-monitoring/` | coffee-program-director, financial-modeler, risk-insurance-advisor |
+| S14 | `.claude/skills/menu-engineering-costing/` | brand-strategist, coffee-program-director, food-pastry-lead, financial-modeler |
+| S15 | `.claude/skills/financial-modeling-scenarios/` | engagement-lead, financial-modeler, capital-financing-advisor, tax-accounting-advisor, red-team-reviewer |
+| S16 | `.claude/skills/capital-raising-loan-packaging/` | business-lease-attorney, capital-financing-advisor |
+| S17 | `.claude/skills/tax-payroll-compliance/` | financial-modeler, tax-accounting-advisor, hr-labor-compliance-advisor |
+| S18 | `.claude/skills/labor-wage-compliance/` | operations-manager, hr-labor-compliance-advisor |
+| S19 | `.claude/skills/staffing-scheduling-models/` | financial-modeler, operations-manager, hr-labor-compliance-advisor |
+| S20 | `.claude/skills/sop-training-design/` | coffee-program-director, operations-manager, hr-labor-compliance-advisor, food-safety-qa-specialist, guest-experience-designer |
+| S21 | `.claude/skills/food-safety-haccp/` | permitting-specialist, food-pastry-lead, operations-manager, food-safety-qa-specialist |
+| S22 | `.claude/skills/bilingual-brand-copywriting/` | customer-insights-researcher, brand-strategist, marketing-launch-strategist, social-media-content-lead, guest-experience-designer |
+| S23 | `.claude/skills/social-creator-marketing/` | marketing-launch-strategist, social-media-content-lead, community-b2b-partnerships-manager |
+| S24 | `.claude/skills/pr-media-relations/` | marketing-launch-strategist, community-b2b-partnerships-manager |
+| S25 | `.claude/skills/local-seo-reviews/` | marketing-launch-strategist, social-media-content-lead, technology-pos-specialist, guest-experience-designer |
+| S26 | `.claude/skills/loyalty-crm-messaging/` | marketing-launch-strategist, technology-pos-specialist, guest-experience-designer |
+| S27 | `.claude/skills/b2b-sales-partnerships/` | coffee-program-director, community-b2b-partnerships-manager |
+| S28 | `.claude/skills/kpi-dashboards-analytics/` | financial-modeler, operations-manager, marketing-launch-strategist, technology-pos-specialist |
+| S29 | `.claude/skills/risk-assessment-insurance/` | business-lease-attorney, financial-modeler, risk-insurance-advisor, red-team-reviewer |
+| S30 | `.claude/skills/hurricane-continuity-planning/` | architect-buildout-manager, operations-manager, technology-pos-specialist, risk-insurance-advisor |
+| S31 | `.claude/skills/seasonality-events-planning/` | market-research-analyst, financial-modeler, operations-manager, marketing-launch-strategist, community-b2b-partnerships-manager |
+| S32 | `.claude/skills/red-team-stress-testing/` | engagement-lead, financial-modeler, risk-insurance-advisor, red-team-reviewer, advisory-orchestrator |
+| S33 | `.claude/skills/executive-decision-memos/` | engagement-lead, market-research-analyst, red-team-reviewer, advisory-orchestrator |
+| S34 | `.claude/skills/space-planning-customer-flow/` | brand-strategist, architect-buildout-manager, equipment-cafe-design-specialist, guest-experience-designer |
+| S35 | `.claude/skills/supply-chain-inventory/` | equipment-cafe-design-specialist, coffee-program-director, food-pastry-lead, operations-manager |
+| S36 | `.claude/skills/expert-team-routing/` | engagement-lead, advisory-orchestrator, team-architect |
+| S37 | `.claude/skills/agent-skill-authoring/` | team-architect |
+| S38 | `.claude/skills/ask-experts/` | — (invoked as `/ask-experts`) |
+
+**Added beyond the original roster:**
+- **S36 `expert-team-routing`:** the routing table and coordination rules, as background knowledge.
+- **S37 `agent-skill-authoring`:** the authoring rules the meta agent follows.
+- **S38 `ask-experts`:** the user-invoked command `/ask-experts [question]`, which runs the orchestration protocol from the main session.
+- **S02 `project-docs-retrieval`** is preloaded into every agent, including the two new ones.
