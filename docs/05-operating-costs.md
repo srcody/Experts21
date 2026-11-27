@@ -9,6 +9,7 @@
 | Triple-net (NNN) charges: property tax, insurance, common-area maintenance (CAM) | Typically adds about $12–25/sf/yr in Miami | [Estimate] |
 | Rent benchmark | Rent should not exceed about **10% of projected sales**; average restaurant net margin is about 3% | [Sourced] The Real Deal, 2026 |
 | Florida minimum wage | $15.00/hr from 2026-09-30; tipped cash wage $11.98 | [Sourced] |
+| Sales tax on commercial rent | **None.** Florida repealed the state sales tax on commercial rent for rental periods starting on or after 2025-10-01 (HB 7031), so no rent tax goes in the occupancy line | [Sourced] [FL DOR TIP 25A01-04](https://floridarevenue.com/taxes/tips/Documents/TIP_25A01-04.pdf) / [Verify] with the CPA |
 | Sales tax on prepared food and drink | 6% state + 1% Miami-Dade surtax = **7%** (bracket rounding makes it about 7.1% effective) | [Sourced] |
 | Miami-Dade food and beverage tax | 1% (homeless and domestic violence programs) at qualifying establishments outside Miami Beach, Surfside and Bal Harbour. The applicability threshold for cafés needs checking. | [Sourced]/[Verify] |
 | Green coffee (arabica futures) | 2025 record about $4.41/lb; below $3/lb from spring 2026 | [Sourced] |
@@ -18,6 +19,12 @@ Assumptions:
 - 260 transactions a day at an **$8.75 average ticket** (coffee plus food or retail), 30 days.
 - Open 7am–6pm, 7 days a week.
 - Rent of $50/sf base plus $20/sf NNN = $70/sf/yr.
+
+> **Note on occupancy (added 2026-11-27, after the site-selection-advisor's lease review):** the $70/sf all-in figure is a **stress case, not a target**.
+> - It is about 10.3% of baseline sales ($819k a year), and about 11.2% of conservative sales with June–September at −25% ($751k a year). Both are above the ≤10% rule.
+> - **Planning target:** about **$62/sf all-in or less**, which means base rent of about $37–50/sf, depending on NNN.
+> - **Walk away** above about $75/sf all-in, the 12% line.
+> - The P&L below keeps $70/sf as the shared baseline, so the team's figures stay comparable.
 
 | Line | $/month | % of sales |
 |---|---|---|
