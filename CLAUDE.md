@@ -11,6 +11,8 @@ This repository is a **team of expert AI agents** built as Claude Code project s
 | `docs/agent-brains.md` | Each agent's model (opus, sonnet or haiku) and the reason for it, plus its persona: name, voice and working style. |
 | `.claude/agents/` | 27 subagents: 25 domain experts, the orchestrator and the meta agent. |
 | `.claude/skills/` | 38 shared skills. Each agent preloads the skills listed in its `skills:` frontmatter. |
+| `web/` | React web app for chatting with the team: sidebar of agents, chat window, "Ask the whole team". Claude calls run in Netlify Functions. Deploy steps are in `web/README.md`. |
+| `netlify.toml` | Netlify build settings for `web/`. |
 | `.claude/scripts/validate-team.sh` | Checks that agents, skills and their wiring are valid. |
 
 ## How to use the team
@@ -36,7 +38,10 @@ The `ask-experts` skill runs the orchestration protocol from the main session:
 ### 3. Talk to one expert directly
 Name the expert, for example "Ask the **financial-modeler** to rerun break-even at $85/sf rent," or "Have the **permitting-specialist** list permits for a café in Coral Gables." Claude also routes to experts automatically, based on their descriptions.
 
-### 4. Grow or fix the team
+### 4. Use the web app
+The `web/` app gives the same team a browser interface. It reads the agents, skills, knowledge folders and research at build time. Netlify rebuilds it on every push to `main`, so new agents or knowledge files appear after the next deploy. See `web/README.md`.
+
+### 5. Grow or fix the team
 Ask the **team-architect** meta agent, for example "Use team-architect to add a sustainability and packaging expert," or "Improve the coffee-program-director; its answers ignore matcha." It edits `.claude/agents/` and `.claude/skills/`, keeps the roster and routing table in sync, and runs the validator.
 
 ## Give the team your documents
@@ -100,5 +105,6 @@ The full routing table, with lead and supporting experts for each question type,
   ```
 - When an agent's skills change, update `metadata.used_by` in the affected skills, `docs/expert-roster.md` and the routing table. The team-architect does this automatically.
 - Keep the team between 10 and 50 agents.
+- The web app parses each agent's `## Persona` lines (`**Name:**`, `**Voice:**`, `**Working style:**`) and the area table in this file. Keep those formats so the sidebar stays correct. Check with `cd web && npm run build`.
 - Every agent needs a valid `model:`, a `## Persona` with a unique first name, a `knowledge/<name>/README.md` and a row in `docs/agent-brains.md`. The validator checks all four.
 - Agents with `memory: project` (`advisory-orchestrator`, `engagement-lead`, `team-architect`) store notes in `.claude/agent-memory/<name>/`. Commit these notes when they hold decisions worth sharing.

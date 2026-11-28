@@ -49,3 +49,4 @@ Background research for opening an independent specialty coffee shop in Miami, F
 - Engagement documents go in the agents' knowledge folders, [`../knowledge/`](../knowledge/README.md).
 - Agents save their work products in [`work/`](work/README.md).
 - [how-to-talk-to-your-experts.md](how-to-talk-to-your-experts.md) has example prompts for one expert, a coordinated team, or the whole team.
+- The **web app** in [`../web/`](../web/README.md) lets you chat with any expert or ask the whole team from a browser.

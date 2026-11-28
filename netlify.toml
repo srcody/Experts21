@@ -1,0 +1,24 @@
+# Netlify configuration for the Experts21 web app.
+# Netlify reads this file from the repository root, so no settings are needed in the UI
+# except the ANTHROPIC_API_KEY environment variable (see web/README.md).
+
+[build]
+  # Build from the web/ folder. The build script also reads ../.claude, ../knowledge
+  # and ../docs, which are present because Netlify clones the whole repository.
+  base = "web"
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
